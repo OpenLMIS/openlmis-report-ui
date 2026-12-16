@@ -84,4 +84,23 @@ describe('reportUrlFactory', function() {
             + 'facility=facilityCode&&lang=en&&');
     });
 
+    it('should encode selected values', function() {
+        selectedValues.program = '[DEMO] A & B + C';
+        selectedValues.facility = 'name&lang=fr';
+
+        var url = reportUrlFactory.buildUrl('/some', report, selectedValues, format);
+
+        expect(url).toBe('/api/reports/templates/some/reportId/pdf?'
+            + 'program=%5BDEMO%5D%20A%20%26%20B%20%2B%20C&&'
+            + 'facility=name%26lang%3Dfr&&lang=en&&');
+    });
+
+    it('should keep parameters without a selected value as undefined', function() {
+        selectedValues.facility = undefined;
+
+        var url = reportUrlFactory.buildUrl('/some', report, selectedValues, format);
+
+        expect(url).toContain('facility=undefined&&');
+    });
+
 });

@@ -44,7 +44,8 @@
          * @name buildUrl
          *
          * @description
-         * Prepares an URL for the given partial URL, report, values and format.
+         * Prepares an URL for the given partial URL, report, values and format. The selected values
+         * are encoded, so characters such as [, & or + in a product name reach the server unchanged.
 
          * @param   {String}    url             the url fragment to prepend the reports url before
          * @param   {Object}    report          the report to return url for
@@ -58,7 +59,7 @@
             var requestParameters = '';
             angular.forEach(report.templateParameters, function(parameter) {
                 requestParameters = requestParameters + parameter.name + '=' +
-                    selectedValues[parameter.name] + '&&';
+                    encodeURIComponent(selectedValues[parameter.name]) + '&&';
             });
 
             var locale = localStorageService.get('current_locale');

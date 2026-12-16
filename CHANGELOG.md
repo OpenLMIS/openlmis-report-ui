@@ -1,6 +1,9 @@
 5.4.0-SNAPSHOT (WIP)
 ==================
 
+Bug fixes:
+* [OLMIS-8492](https://openlmis.atlassian.net/browse/OLMIS-8492): Reports encode the selected filter values in the URL. A value with `[` or `]` failed with HTTP 400, and one with `&`, `+` or `#` was cut or changed.
+
 5.3.0 / 2026-09-29
 ==================
 New functionality:
